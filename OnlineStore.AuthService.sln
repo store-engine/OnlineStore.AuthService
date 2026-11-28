@@ -1,0 +1,79 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.7.34221.43
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{54903FA0-1852-4710-BFDA-41A720064348}"
+	ProjectSection(SolutionItems) = preProject
+		Directory.Packages.props = Directory.Packages.props
+		app\NuGet.config = app\NuGet.config
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "app", "app", "{F1366067-8D40-4060-974A-337D7FD5C20D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{CEA89D87-BE65-40B5-BC9C-20E368EA5560}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OnlineStore.AuthService.Api", "app\OnlineStore.AuthService.Api\OnlineStore.AuthService.Api.csproj", "{991F3247-20E9-4041-B7C8-F8C1555402FD}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OnlineStore.AuthService.Core", "app\OnlineStore.AuthService.Core\OnlineStore.AuthService.Core.csproj", "{F2169511-9471-4B87-A6C6-9F671B1FD911}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OnlineStore.AuthService.DataAccess", "app\OnlineStore.AuthService.DataAccess\OnlineStore.AuthService.DataAccess.csproj", "{82F7CB29-7D6C-4C9D-9272-E9DF45DE1201}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OnlineStore.AuthService.Models", "app\OnlineStore.AuthService.Models\OnlineStore.AuthService.Models.csproj", "{1883EC2D-9FE5-489B-94DF-CB1401A17D35}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OnlineStore.AuthService.Core.UnitTests", "tests\OnlineStore.AuthService.Core.UnitTests\OnlineStore.AuthService.Core.UnitTests.csproj", "{EDC236C5-011D-4E48-935F-394A75E9EFD7}"
+EndProject
+Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{697281CC-534E-4588-B160-6AE05F08EB44}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnlineStore.AuthService.Core.IntegrationTests", "tests\OnlineStore.AuthService.Core.IntegrationTests\OnlineStore.AuthService.Core.IntegrationTests.csproj", "{0F4CFE10-2C6B-4B08-BEA6-2ABB2A421D0C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{991F3247-20E9-4041-B7C8-F8C1555402FD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{991F3247-20E9-4041-B7C8-F8C1555402FD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{991F3247-20E9-4041-B7C8-F8C1555402FD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{991F3247-20E9-4041-B7C8-F8C1555402FD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F2169511-9471-4B87-A6C6-9F671B1FD911}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F2169511-9471-4B87-A6C6-9F671B1FD911}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F2169511-9471-4B87-A6C6-9F671B1FD911}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F2169511-9471-4B87-A6C6-9F671B1FD911}.Release|Any CPU.Build.0 = Release|Any CPU
+		{82F7CB29-7D6C-4C9D-9272-E9DF45DE1201}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{82F7CB29-7D6C-4C9D-9272-E9DF45DE1201}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{82F7CB29-7D6C-4C9D-9272-E9DF45DE1201}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{82F7CB29-7D6C-4C9D-9272-E9DF45DE1201}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1883EC2D-9FE5-489B-94DF-CB1401A17D35}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1883EC2D-9FE5-489B-94DF-CB1401A17D35}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1883EC2D-9FE5-489B-94DF-CB1401A17D35}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1883EC2D-9FE5-489B-94DF-CB1401A17D35}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EDC236C5-011D-4E48-935F-394A75E9EFD7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EDC236C5-011D-4E48-935F-394A75E9EFD7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EDC236C5-011D-4E48-935F-394A75E9EFD7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EDC236C5-011D-4E48-935F-394A75E9EFD7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{697281CC-534E-4588-B160-6AE05F08EB44}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{697281CC-534E-4588-B160-6AE05F08EB44}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{697281CC-534E-4588-B160-6AE05F08EB44}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{697281CC-534E-4588-B160-6AE05F08EB44}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0F4CFE10-2C6B-4B08-BEA6-2ABB2A421D0C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0F4CFE10-2C6B-4B08-BEA6-2ABB2A421D0C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0F4CFE10-2C6B-4B08-BEA6-2ABB2A421D0C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0F4CFE10-2C6B-4B08-BEA6-2ABB2A421D0C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{991F3247-20E9-4041-B7C8-F8C1555402FD} = {F1366067-8D40-4060-974A-337D7FD5C20D}
+		{F2169511-9471-4B87-A6C6-9F671B1FD911} = {F1366067-8D40-4060-974A-337D7FD5C20D}
+		{82F7CB29-7D6C-4C9D-9272-E9DF45DE1201} = {F1366067-8D40-4060-974A-337D7FD5C20D}
+		{1883EC2D-9FE5-489B-94DF-CB1401A17D35} = {F1366067-8D40-4060-974A-337D7FD5C20D}
+		{EDC236C5-011D-4E48-935F-394A75E9EFD7} = {CEA89D87-BE65-40B5-BC9C-20E368EA5560}
+		{0F4CFE10-2C6B-4B08-BEA6-2ABB2A421D0C} = {CEA89D87-BE65-40B5-BC9C-20E368EA5560}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BAC41C80-D5AD-410C-89CD-F936FF4A250B}
+	EndGlobalSection
+EndGlobal

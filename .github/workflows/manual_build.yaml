@@ -1,0 +1,106 @@
+name: Manual Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v2
+
+      # Legacy ACR rollback:
+      # - name: 'Login via Azure CLI'
+      #   uses: azure/login@v1
+      #   with:
+      #       creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: 'Fetch latest GHCR version tag (skip latest)'
+        uses: store-engine/OnlineStore.DevOps/ci-steps/fetch-latest-version@main
+        with:
+          package-owner: 'store-engine'
+          github-token: ${{ github.token }}
+          repository-name: 'onlinestore.authservice.api'
+
+      - name: 'Determine version with branch suffix'
+        uses: store-engine/OnlineStore.DevOps/ci-steps/determine-version-branch-suffix@main
+        with:
+          package-owner: 'store-engine'
+          github-token: ${{ github.token }}
+          repository-name: 'onlinestore.authservice.api'
+          branch-name: ${{ github.ref_name }}
+
+      - name: Normalize version output
+        run: |
+          current="${{ env.version }}"
+          if [[ "$current" =~ ^[0-9]+\.[0-9]+\.[0-9]+-[A-Za-z0-9._-]+-[0-9]+$ ]]; then
+            echo "Version is valid: $current"
+            exit 0
+          fi
+
+          sanitized_branch="$(echo "${{ github.ref_name }}" | sed 's/\//-/g')"
+          fallback_version="0.0.0-$sanitized_branch-1"
+
+          echo "Invalid version output '$current'. Applying fallback '$fallback_version'."
+          echo "version=$fallback_version" >> "$GITHUB_ENV"
+        shell: bash
+
+      - name: Restore dependencies
+        run: dotnet restore OnlineStore.AuthService.sln
+        env:
+          NUGET_AUTH_TOKEN: ${{ secrets.CI_GITHUB_TOKEN }}
+        continue-on-error: false
+
+      - name: Build
+        run: dotnet build OnlineStore.AuthService.sln --configuration Release --no-restore
+        continue-on-error: false
+
+      - name: Run unit tests
+        run: dotnet test tests/OnlineStore.AuthService.Core.UnitTests/OnlineStore.AuthService.Core.UnitTests.csproj --configuration Release --no-build
+        continue-on-error: false
+
+      - name: Run integration tests
+        run: dotnet test tests/OnlineStore.AuthService.Core.IntegrationTests/OnlineStore.AuthService.Core.IntegrationTests.csproj --configuration Release --no-build
+        continue-on-error: false
+
+      - name: 'Build and publish OnlineStore.AuthService.Api app'
+        run: |
+            cd app/OnlineStore.AuthService.Api
+            dotnet publish -c Release -o publish
+        continue-on-error: false
+
+      # Legacy ACR rollback:
+      # - name: 'Build and push image'
+      #   uses: azure/docker-login@v1
+      #   with:
+      #       login-server: ${{ secrets.REGISTRY_LOGIN_SERVER }}
+      #       username: ${{ secrets.REGISTRY_USERNAME }}
+      #       password: ${{ secrets.REGISTRY_PASSWORD }}
+      # - run: |
+      #     cd app/OnlineStore.AuthService.Api
+      #     docker build . \
+      #       -t ${{ secrets.REGISTRY_LOGIN_SERVER }}/onlinestore.authservice.api:${{ env.version }} \
+      #       -f Dockerfile
+      #     docker push ${{ secrets.REGISTRY_LOGIN_SERVER }}/onlinestore.authservice.api:${{ env.version }}
+      #   continue-on-error: false
+
+      - name: 'Login to GHCR'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - name: 'Build and push GHCR image'
+        run: |
+          cd app/OnlineStore.AuthService.Api
+          docker build . \
+            -t ghcr.io/store-engine/onlinestore.authservice.api:${{ env.version }} \
+            -f Dockerfile
+          docker push ghcr.io/store-engine/onlinestore.authservice.api:${{ env.version }}
+        continue-on-error: false

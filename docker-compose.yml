@@ -1,0 +1,25 @@
+version: '3.4'
+
+services:
+  onlinestore.authservice.api:
+    # Legacy ACR rollback: onlinestorecr.azurecr.io/onlinestore.authservice.api:latest
+    image: ghcr.io/store-engine/onlinestore.authservice.api:latest
+    container_name: onlinestore.authservice.api-local
+    # build:
+    #   context: .
+    #   dockerfile: app/OnlineStore.AuthService.Api/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5001;
+      - APP_ADDRESS=http://localhost:8080
+      - CORS_ORIGINS=http://localhost:5000;http://host.docker.internal:5000
+      - CONNECTION_STRING=Host=host.docker.internal;Port=5432;Database=estoreAuthDB;Username=estoreuser;Password=YOUR_LOCAL_DEV_PASSWORD
+    ports:
+      - '5001:5001'
+      # - '7001:7001'
+    networks:
+      - estore-net
+
+networks:
+  estore-net:
+    driver: bridge

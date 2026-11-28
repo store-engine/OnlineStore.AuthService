@@ -1,0 +1,73 @@
+name: CI Pull Request
+
+on:
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  build_for_pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v2
+
+      # Legacy ACR rollback:
+      # - name: 'Login via Azure CLI'
+      #   uses: azure/login@v1
+      #   with:
+      #       creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: 'Fetch latest GHCR version tag (skip latest)'
+        uses: store-engine/OnlineStore.DevOps/ci-steps/fetch-latest-version@main
+        with:
+          package-owner: 'store-engine'
+          github-token: ${{ github.token }}
+          repository-name: 'onlinestore.authservice.api'
+
+      - name: 'Determine version based on commit message'
+        uses: store-engine/OnlineStore.DevOps/ci-steps/determine-version-commit@main
+        with:
+          event-name: ${{ github.event_name }}
+          pr-title: ${{ github.event.pull_request.title }}
+
+      - name: Normalize version output
+        run: |
+          current="${{ env.version }}"
+          if [[ "$current" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Version is valid: $current"
+            exit 0
+          fi
+
+          first_word="$(echo "${{ github.event.pull_request.title }}" | head -n 1 | awk '{print tolower($1)}' | sed 's/:$//')"
+          case "$first_word" in
+            major) fallback_version="1.0.0" ;;
+            feature|feat|minor) fallback_version="0.1.0" ;;
+            fix|patch|refactor) fallback_version="0.0.1" ;;
+            *) fallback_version="0.0.0" ;;
+          esac
+
+          echo "Invalid version output '$current'. Applying fallback '$fallback_version' based on keyword '$first_word'."
+          echo "version=$fallback_version" >> "$GITHUB_ENV"
+        shell: bash
+
+      - name: Restore dependencies
+        run: dotnet restore OnlineStore.AuthService.sln
+        env:
+          NUGET_AUTH_TOKEN: ${{ secrets.CI_GITHUB_TOKEN }}
+        continue-on-error: false
+
+      - name: Build
+        run: dotnet build OnlineStore.AuthService.sln --configuration Release --no-restore
+        continue-on-error: false
+
+      - name: Run unit tests
+        run: dotnet test tests/OnlineStore.AuthService.Core.UnitTests/OnlineStore.AuthService.Core.UnitTests.csproj --configuration Release --no-build
+        continue-on-error: false
+
+      - name: Run integration tests
+        run: dotnet test tests/OnlineStore.AuthService.Core.IntegrationTests/OnlineStore.AuthService.Core.IntegrationTests.csproj --configuration Release --no-build
+        continue-on-error: false

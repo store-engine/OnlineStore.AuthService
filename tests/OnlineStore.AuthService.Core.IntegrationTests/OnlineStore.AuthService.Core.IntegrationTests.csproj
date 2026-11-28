@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\app\OnlineStore.AuthService.Core\OnlineStore.AuthService.Core.csproj" />
+    <ProjectReference Include="..\..\app\OnlineStore.AuthService.DataAccess\OnlineStore.AuthService.DataAccess.csproj" />
+    <ProjectReference Include="..\..\app\OnlineStore.AuthService.Models\OnlineStore.AuthService.Models.csproj" />
+  </ItemGroup>
+</Project>
