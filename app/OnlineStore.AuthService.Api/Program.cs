@@ -53,7 +53,6 @@ public class Program
         builder.AddKafkaService();
 
         builder.Services.AddTransient<IEmailService, EmailService>();
-        //builder.Services.AddTransient<IServiceBusTopicSender, ServiceBusTopicSender>();
 
         var app = builder.Build();
 
@@ -63,7 +62,6 @@ public class Program
         }
 
         app.UseCors(MyAllowSpecificOrigins);
-        //app.UseHttpsRedirection();
         app.UseAuthentication();
         app.UseWebSockets();
 
@@ -75,7 +73,6 @@ public class Program
         {
             app.MapGraphQL("/");
         }
-        //app.MapGraphQL("");
 
         using (var scope = app.Services.CreateScope())
         {

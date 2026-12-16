@@ -20,9 +20,7 @@ public class ServiceBusTopicSender : IServiceBusTopicSender
         _configuration = configuration;
         _logger = logger;
 
-        //_client = new ServiceBusClient(_configuration["ServiceBusConnectionString"]);
         _client = new ServiceBusClient(Environment.GetEnvironmentVariable("SERVICE_BUS_CONNECTION_STRING"));
-        //var connectionEnvVar = Environment.GetEnvironmentVariable("SERVICE_BUS_CONNECTION_STRING");
     }
 
     public async Task SendMessage<T>(T payload) where T : class

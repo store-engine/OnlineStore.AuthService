@@ -1,5 +1,4 @@
-﻿//using Events.UserModels;
-using MediatR;
+﻿using MediatR;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 using OnlineStore.AuthService.Core.Abstractions;

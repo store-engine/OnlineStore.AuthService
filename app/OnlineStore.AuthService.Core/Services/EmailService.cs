@@ -38,7 +38,6 @@ public class EmailService : IEmailService
                     ))
                 {
                     message.Subject = $"ConfirmationToken for {user.UserName}";
-                    //message.Body = $"Click this link http://localhost:8080/account/activation/{user.Email} and past this token - `{confirmationToken}` to confirm your email.";
                     message.Body = $"Click this link {appAddress}/account/activation/{user.Email}/{confirmationToken} to confirm your email.";
 
                     client.Send(message);
